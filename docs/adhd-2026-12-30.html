@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ADHD Brain &middot; ADHD文獻日報 &middot; 2026年12月30日</title>
+<meta name="description" content="2026年12月30日 ADHD 文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f0f4ff; --surface: #f8faff; --line: #c8d6e5; --text: #1e2a3a; --muted: #5a6d82; --accent: #2d6cdf; --accent-soft: #d4e2fc; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #e8f0ff 0, var(--bg) 55%, #d0dff5 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #6fa3f7); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(45,108,223,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(45,108,223,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(30,42,58,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(30,42,58,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(30,42,58,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #2d7d46; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(45,125,70,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,109,130,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(45,108,223,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #6fa3f7); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links { display: flex; flex-direction: column; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(30,42,58,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(30,42,58,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>ADHD Brain &middot; ADHD文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月30日</span>
+        <span class="badge badge-count">📊 15 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 ADHD 文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦 ADHD 全生命週期影響：從學齡前家庭動態、學齡期同儕與睡眠機制、青少年駕駛風險，延伸至成人認知老化（癡呆風險）與社會經濟後果；另凸顯多元文化背景下診斷公平性與家長培訓實施障礙等臨床實務議題。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>成人注意力不足過動症與癡呆風險：系統性綜述與藥物分析</h3>
+          <p class="journal-source">Journal of Attention Disorders &middot; Attention-Deficit/Hyperactivity Disorder and Risk of Dementia in Adults: A Systematic Review and Meta-Analysis</p>
+          <p>涵蓋約 600 萬人的大型荟萃分析發現，成人 ADHD 診斷與新發癡呆風險增加 2.27 倍相關，提示 ADHD 可能為腦老化的終身易感表型，但異質性高，目前不建議作為臨床篩檢依據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">DSM/ICD 診斷之成人 ADHD 患者（≥18 歲）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無介入（觀察性隊列/病例對照）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無 ADHD 的成人對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">新發癡呆風險（HR=2.27, 95%CI 1.60-3.21）；帕金森氏症、路易體癡呆證據有限</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">成人ADHD</span><span class="tag">共病症</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43252732/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">📉</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>兒童期 ADHD 的社會經濟後果：縱向雙生子控制研究</h3>
+          <p class="journal-source">Journal of the American Academy of Child and Adolescent Psychiatry &middot; Socioeconomic Consequences of Childhood Attention-Deficit/Hyperactivity Disorder: A Longitudinal Twin Study</p>
+          <p>利用 2,764 對雙生子多數十年追蹤資料，雙生子內部控制分析證實兒童期 ADHD 因果導致成年教育程度降低，但職業地位與收入差異主要歸因於共享家庭/基因因素；成人發病 ADHD 關聯較弱。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">明尼蘇達雙生子家庭研究隊列（兒童期 ADHD n=131，成人發病 n=32）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無介入（自然病程觀察）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">未受影響的同卵/異卵雙生胞胎</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">成年教育程度（因果相關）、職業/收入（非因果）、鄰域劣勢</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">兒童ADHD</span><span class="tag">成人ADHD</span><span class="tag">職能功能</span><span class="tag">基因學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41864560/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🌍</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>多語言與移民背景對注意力困難與 ADHD 診斷的影響：挪威大型隊列研究</h3>
+          <p class="journal-source">Journal of Attention Disorders &middot; The Impact of Multilingualism and Immigration Background on Attention Difficulties and ADHD Diagnoses: Findings From a Large Cohort Study in Norway</p>
+          <p>7 萬餘名兒童資料顯示，多語言兒童在問卷上注意力困難評分較高，但 ADHD 診斷率無差異；特定移民族群（北非、中東、亞洲等）女童診斷顯著延遲，凸顯文化偏誤與診斷不公。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">挪威 MoBa 隊列 70,102 名兒童（含父母語言背景、移民世代）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無介入（觀察性關聯）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">單語言/挪威本地母語家庭兒童</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">CBCL/DBD 問卷注意力分數、登記診斷 ADHD 率、診斷年齡</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">診斷評估</span><span class="tag">兒童ADHD</span><span class="tag">女性ADHD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42678024/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🛌</span>
+            <span class="utility-high">高实用性</span>
+          </div>
+          <h3>學齡前 ADHD 整合行為睡眠醫學與家長訓練：利害關係人共識</h3>
+          <p class="journal-source">Journal of Attention Disorders &middot; Integrating Behavioral Sleep Medicine with Behavioral Parent Training for Preschool ADHD: Stakeholder Insights for an Early Childhood Intervention</p>
+          <p>質性研究整合家長、小兒科醫師與行為健康提供者意見，確立「24 小時全天候」整合模式關鍵要素：實用策略、數位教材、文化適配、照顧者驗證與技能實施支持，為後續 RCT 奠基。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">學齡前 ADHD 症狀升高兒童之照顧者、小兒科醫師、行為健康提供者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">整合行為睡眠醫學（BSM）與行為家長訓練（BPT）的原型方案</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無對照（結構化焦點團體諮詢）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">可行性、接受度、文化適配性、教材設計、實施障礙與促進因子</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">家長訓練</span><span class="tag">睡眠</span><span class="tag">兒童ADHD</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42803117/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🚗</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>ADHD 青少年駕照取得延遲的認知與教養預測因子：STEER 介入試驗次級分析</h3>
+          <p class="journal-source">Journal of Attention Disorders &middot; The Examination of Factors Contributing to Delays in Obtaining a Driver's License for Youth With Attention-Deficit/Hyperactivity Disorder</p>
+          <p>RCT 次級分析發現：反應時間變異度高的青少年在接受 STEER 介入後，12 個月內取得駕照機率顯著增加；負向教養較低者亦受惠，顯示針對性介入可緩解駕駛風險。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">參與 STEER RCT 的 172 位 ADHD 青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">STEER 駕駛技能介入</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組（常規照護）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">12 月追蹤駕照取得狀態（反應時間變異度×介入交互作用 p=.007）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">兒童ADHD</span><span class="tag">執行功能</span><span class="tag">注意力</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42500931/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">👩‍🏫</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>教師 ADHD 背書與嚴重度評分：文化、知識與態度的角色</h3>
+          <p class="journal-source">Journal of Attention Disorders &middot; Teachers' ADHD Endorsement and Symptom Severity Ratings: The Role of Culture, Knowledge, and Attitudes</p>
+          <p>跨 15 國 418 位教師實驗證實：相同行為影片下，教學經驗、個人主義/集體主義文化傾向、ADHD 知識與負面態度共同預測背書與嚴重度評分差異，解釋跨文化診斷落差來源。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">15 國 K-12 在職教師（N=418）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">觀看 4 支標準化行為影片（兩組 ADHD 亞型、兩組對照）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">組間文化/專業背景差異</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">ADHD 背書可能性、症狀嚴重度評分</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">診斷評估</span><span class="tag">學校介入</span><span class="tag">兒童ADHD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42464465/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">👨‍👩‍👧‍👦</span>
+            <span class="utility-mid">中实用性</span>
+          </div>
+          <h3>父母控制點與兒童 ADHD 行為的雙向縱向關係：祖父母共同照顧的調節效應</h3>
+          <p class="journal-source">Journal of Attention Disorders &middot; Parental Locus of Control and Children's ADHD Behaviors: A Multigroup Two-Wave Cross-Lagged Analysis in Family Childcare Arrangements</p>
+          <p>657 組中國家庭兩波追蹤發現：父母獨自照顧時，內部控制點預測後續專注力改善；祖父母共同照顧下，外部控制點反預測專注力與過動惡化，凸顯教養一致性的重要性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">3-6 歲學齡前兒童家庭（父母獨養 vs 祖父母共養）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無介入（自然觀察）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">兩種照顧模式間的交互作用</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">父母控制點（內/外部）→ 兒童專注力/過動行為（雙向交互滯後效應）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">兒童ADHD</span><span class="tag">家長訓練</span><span class="tag">情緒調節</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43252927/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-low">低实用性</span>
+          </div>
+          <h3>兒童清醒期慢波活動與注意力失誤：局部睡眠概念的系統性領域回顧</h3>
+          <p class="journal-source">Journal of Attention Disorders &middot; Slow Wave Activity During Wakefulness and Attentional Lapses in Primary School-Aged Children: A Systematic Scoping Review on Implications for the Concept of Local Sleep</p>
+          <p>僅 8 符合研究，發現清醒期慢波活動增加與注意力失誤（漏錯、錯誤、反應時間變異）相關；ADHD 兒童可能源於皮質低喚醒與睡眠壓力，興奮劑可減少慢波並改善表現，但定義與測量極不一致。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">6-13 歲學齡兒童（含 ADHD 與典型發展）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無介入（EEG 相關分析）；部分研究觀察興奮劑效應</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">ADHD vs TD；用藥 vs 未用藥</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">清醒期慢波活動（SWA/局部睡眠指標）與注意力任務表現關聯</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經科學</span><span class="tag">注意力</span><span class="tag">睡眠</span><span class="tag">兒童ADHD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43252532/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>PETRA 研究：兒童 ADHD 藥物治療個人化</h3>
+          <p class="journal-source">Journal of the American Academy of Child and Adolescent Psychiatry</p>
+          <p>PETRA 計畫旨在建立兒童 ADHD 藥物治療個人化決策框架（摘要尚未公開），屬高期待值藥物基因組/表型導引試驗。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">兒童ADHD</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43251077/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👁️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>成人 ADHD 症狀嚴重度與增強虛擬教室講課中的眼跳動力學</h3>
+          <p class="journal-source">Journal of Attention Disorders</p>
+          <p>84 位大學生於增強虛擬教室觀看講課，眼跳動力學指標與 ASRS 自評分數在多重校正後均無顯著相關，但效應值方向一致，建議未來以臨床樣本重現。</p>
+          <div class="card-footer">
+            <span class="tag">成人ADHD</span><span class="tag">注意力</span><span class="tag">數位療法</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43242414/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💑</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>異性戀伴侶中 ADHD 症狀、關係滿意度與孤獨感：同理心的調節角色</h3>
+          <p class="journal-source">Journal of Attention Disorders</p>
+          <p>246 對伴侶雙向模型顯示：男性 ADHD 症雙向預測雙方關係滿意度下降；女性 ADHD 症僅在低同理心時預測伴侶滿意度下降；雙方 ADHD 均預測自身孤獨感增加。</p>
+          <div class="card-footer">
+            <span class="tag">成人ADHD</span><span class="tag">情緒調節</span><span class="tag">共病症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43242410/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>成人 ADHD 與特質情緒智力：15 年潛在輪廓轉變分析</h3>
+          <p class="journal-source">Journal of Attention Disorders</p>
+          <p>323 名加拿大大學生 15 年追蹤識別出 2→4 個 ADHD-情緒智力潛在輪廓：專注-彈性組穩定；中度 ADHD-失調組分化為高 ADHD-失調、躁動-失控、專注力不足-低情緒智力三亞型，揭示成人期異質演變軌跡。</p>
+          <div class="card-footer">
+            <span class="tag">成人ADHD</span><span class="tag">情緒調節</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43242409/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📝</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>ADHD 症狀家長在行為家長訓練中執行家庭作業的障礙</h3>
+          <p class="journal-source">Journal of Attention Disorders</p>
+          <p>16 位有 ADHD 症狀家長與 4 位治療師焦點團體歸納四大障礙：執行功能/ADHD 症狀、介入適配度（節奏快、技能難懂）、情緒調節/動機、子女與家庭因素；建議加入認知行為策略、數位工具與課程調適。</p>
+          <div class="card-footer">
+            <span class="tag">家長訓練</span><span class="tag">成人ADHD</span><span class="tag">執行功能</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42671946/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">😴</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>ADHD 青少年照顧者對睡眠治療最小臨床重要差異的定義</h3>
+          <p class="journal-source">Journal of Attention Disorders</p>
+          <p>100 位照顧者調查：ADHD 症狀與日間功能改善優於睡眠；睡眠方面最重視入睡/維持睡眠；MCID 中位數：入睡/就寢/起床 30 分鐘、總睡眠 48 分鐘、ADHD/情緒/身體健康 50% 改善；嚴重度越高期望改善幅度越大。</p>
+          <div class="card-footer">
+            <span class="tag">睡眠</span><span class="tag">兒童ADHD</span><span class="tag">藥物治療</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42665306/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤝</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>幼兒期 ADHD 兒童同儕功能：情緒失調的角色</h3>
+          <p class="journal-source">Journal of Attention Disorders</p>
+          <p>323 位幼兒（ADHD 單純/合併 DBD/典型）夏令營觀察：情緒反應/情緒不穩最一致預測同儕功能不佳；改善情緒失調（特別是情緒反應性）與社交行為改善相關，建議介入聚焦情緒反應性。</p>
+          <div class="card-footer">
+            <span class="tag">兒童ADHD</span><span class="tag">情緒調節</span><span class="tag">共病症</span><span class="tag">心理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42530494/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">成人ADHD</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">兒童ADHD</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">診斷評估</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">家長訓練</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">睡眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">情緒調節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">共病症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">執行功能</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">注意力</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">職能功能</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">基因學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">女性ADHD</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">學校介入</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心理治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">數位療法</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">成人ADHD</span><span class="keyword">癡呆風險</span><span class="keyword">社會經濟後果</span><span class="keyword">多元文化診斷</span><span class="keyword">睡眠介入</span><span class="keyword">家長訓練障礙</span><span class="keyword">駕駛風險</span><span class="keyword">情緒失調</span><span class="keyword">雙生子研究</span><span class="keyword">局部睡眠</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📬</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3-ultra-550b-a55b</span>
+    <span><a href="https://github.com/u8901006/adhd-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
