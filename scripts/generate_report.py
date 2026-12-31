@@ -16,7 +16,7 @@ from datetime import datetime, timezone, timedelta
 import httpx
 
 API_BASE = "https://integrate.api.nvidia.com/v1"
-MODEL_NAME = "nvidia/nemotron-3-ultra-550b-a55b"
+MODEL_NAME = "nvidia/nemotron-3.5-lightning-30b-a3b"
 FALLBACK_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
 
 SYSTEM_PROMPT = (
@@ -202,6 +202,9 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
                 if e.response.status_code == 429:
                     wait = 60 * (attempt + 1)
                     time.sleep(wait)
+                    continue
+                if e.response.status_code >= 500 and attempt < 2:
+                    time.sleep(15)
                     continue
                 break
             except httpx.TimeoutException:
